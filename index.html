@@ -199,13 +199,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   /* ---------- in-flight trivia ---------- */
   const Q=[
-    {q:'Where is Brickston from?',o:['Philly','Pittsburgh','Jersey','Delaware'],a:0,y:'Correct. Wawa runs through his veins. 🦅',n:'Wrong!! He\'s from Philly. Go Birds. 🦅'},
-    {q:'What is Brickston\'s dream job?',o:['Professional napper','F1 race strategist','Mall Santa Claus','Goat farm owner'],a:1,y:'Yes! Box box, he\'s calling the pit stops. 🏎️',n:'Nope. F1 race strategist. Napping is just a hobby.'},
-    {q:'What does Brickston point his camera at?',o:['His own face','The night sky','Random pigeons','His own food'],a:1,y:'Yep, astrophotography king. 🌌',n:'Wrong. The stars. He\'s deep like that. 🌌'},
-    {q:'Which side hustle has Brickston actually done?',o:['DJing and producing','Mime performances','Competitive yo‑yo','Balloon animals'],a:0,y:'Correct, DJ Brickston in the house. 🎧',n:'No, DJing. The mime career never took off.'},
-    {q:'What would Brickston most likely cook for you?',o:['Cereal with water','Microwaved ice','Salmon or pasta','A single grape'],a:2,y:'Correct, chef mode activated. 🍝',n:'Disrespectful. Salmon or pasta, obviously.'},
-    {q:'What does Brickston do at Syracuse?',o:['Data science nerd','Professional mascot','Hall monitor guy','Studies the snow'],a:0,y:'Yes. He will make a chart about this. 📊',n:'Wrong. Data science. He\'s judging your answer with a spreadsheet.'},
-    {q:'What is the best snack to bring to Brickston\'s bed?',o:['Raw onions','Sardines','Cottage cheese','Expired milk'],a:2,y:'Obviously. You know the rules. 🧀',n:'How did you get this wrong?? It\'s cottage cheese. It\'s always cottage cheese.'}
+    {q:'Who is the cutest passenger on Bed Airlines?',o:['The pilot','A random pigeon','You, obviously','The snack cart'],a:2,y:'Correct. Not even close. 😌',n:'Wrong!! It\'s you. The pigeon was a decoy.'},
+    {q:'What is today\'s in‑flight meal on Bed Airlines?',o:['Mystery meat','Cottage cheese','Soggy pretzels','Plane peanuts'],a:1,y:'Correct. Only the finest curds on this flight. 🧀',n:'Excuse me?? It\'s cottage cheese. It\'s always cottage cheese.'},
+    {q:'What will Brickston light before you land?',o:['The fire alarm','His homework','A cozy candle','The grill'],a:2,y:'Yes. Candles lit, vibes immaculate. 🕯️',n:'No, a candle! Please do not light the homework.'},
+    {q:'What will Brickston do when you say "I\'m not hungry"?',o:['Believe you','Order extra food','Eat in front of you','Call a doctor'],a:1,y:'Yep. He knows you\'re gonna eat his food. 🍟',n:'Nope. He orders extra, because you WILL eat his food.'},
+    {q:'What will Brickston make you at 2am when you get hungry?',o:['Burnt toast','Sweet potatoes','Cereal soup','A single grape'],a:1,y:'Correct. Chef Brickston and his sweet potatoes. 🍠',n:'Wrong. Sweet potatoes. The grape was a joke.'},
+    {q:'What will Brickston do if you finish all the cottage cheese?',o:['Ban you forever','Buy ten more','Cry about it','Hide the spoons'],a:1,y:'Correct. The fridge will be restocked. 🛒',n:'LOL no. He buys ten more. You\'re spoiled.'},
+    {q:'What will Brickston do if you text "I\'m cold"?',o:['Open a window','Send you ice','Reply "same"','Be your heater'],a:3,y:'Correct. Human heater, at your service. 🔥',n:'Wrong. He becomes your personal heater. Obviously.'},
+    {q:'How long can you stay in Brickston\'s bed?',o:['Five minutes','Until noon','Forever','One quick nap'],a:2,y:'Correct. There is no return flight. 🔒',n:'Wrong. Forever. You\'re stuck now, nice try.'}
   ];
   const quiz=document.getElementById('quiz'),land=document.getElementById('land'),qn=document.getElementById('qn'),qq=document.getElementById('qq'),opts=document.getElementById('opts'),fb=document.getElementById('fb'),next=document.getElementById('next'),fill=document.getElementById('fill'),pl=document.getElementById('pl');
   let qi=0,score=0;
@@ -226,7 +227,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   next.addEventListener('click',()=>{qi++;if(qi<Q.length){show()}else{fill.style.width='100%';pl.style.left='calc(100% - 110px)';setTimeout(landNow,900)}});
   function landNow(){
     quiz.classList.remove('on');
-    const r=score===Q.length?'Perfect score. You clearly know him too well.':score>=5?'Pretty good. You pass.':score>=3?'Mid. He\'s a little offended.':'Terrible. You need to spend more time with him.';
+    const r=score===Q.length?'Perfect score. You clearly know him too well.':score>=6?'Pretty good. You pass.':score>=4?'Mid. He\'s a little offended.':'Terrible. You need to spend more time in this bed.';
     document.getElementById('lscore').textContent=`Trivia score: ${score}/${Q.length}. ${r}`;
     land.classList.remove('on');void land.offsetWidth;land.classList.add('on');
   }
