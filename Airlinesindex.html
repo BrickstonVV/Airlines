@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bed Airlines Boarding Pass</title>
+<meta name="claude:search" content="A goofy fake boarding pass for Bed Airlines, flying nonstop from the couch to bed. The viewer taps Board Now, then answers a funny multiple-choice trivia quiz while a plane moves along a progress track, and finally the plane lands on a bed with a score card; the decline button dodges a couple of times before giving a rain check. Looks like a bright yellow airline ticket with a cartoon plane on a sky-blue background. Also called a funny invite, joke ticket or meme RSVP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: goofy, loud, meme-y
+   IDEA: a fake airline boarding pass for "Bed Airlines"
+   PICTURE: a cartoon plane with a pillow, flying over clouds on the ticket's stub
+   COLOUR+TYPE: sky blue field, sunny yellow ticket, hot red accent; Rubik heavy
+   LAYOUT: one ticket centred, tear-off stub, two buttons */
+:root{color-scheme:light dark;--sky:light-dark(#3aa0ff,#0f2d57);--tix:#ffd43b;--ink:#1b1b2f;--red:#ff4d4d;--paper:#fff8dc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--sky);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;display:grid;place-items:center;padding:24px 14px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.clouds{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.clouds b{position:absolute;background:#fff;border-radius:999px;opacity:.85;animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.tix{position:relative;width:min(440px,100%);background:var(--tix);border-radius:20px;box-shadow:0 14px 0 #c99a00,0 30px 60px rgba(0,0,0,.3);animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform:rotate(-1.5deg)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-8deg)}}
+.top{background:var(--ink);color:var(--tix);border-radius:20px 20px 0 0;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px}
+.top span{font-size:13px;font-weight:500;color:#fff;opacity:.8}
+.body{padding:18px 20px 10px}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
+.code{font:800 44px/1 Rubik,sans-serif;letter-spacing:-1px}
+.city{font-size:13px;font-weight:500}
+.pic{width:84px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:18px 0 8px}
+.grid div{background:var(--paper);border-radius:12px;padding:8px 12px}
+.grid small{display:block;font-size:13px;font-weight:500;opacity:.65}
+.grid strong{font-size:16px;font-weight:700}
+.wide{grid-column:1/-1}
+.tear{position:relative;border-top:3px dashed rgba(27,27,47,.35);margin:10px 0 0}
+.tear::before,.tear::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--sky)}
+.tear::before{left:-13px}.tear::after{right:-13px}
+.stub{padding:16px 20px 20px;text-align:center;position:relative}
+.stub h2{font:800 22px/1.15 Rubik,sans-serif;margin:0 0 12px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;min-height:52px}
+button{font:700 16px Rubik,sans-serif;min-height:50px;padding:0 22px;border-radius:14px;border:3px solid var(--ink);cursor:pointer;transition:transform .2s}
+button:active{transform:translateY(3px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--ink)}
+.no{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink)}
+.msg{font-weight:700;font-size:18px;margin:10px 0 0;min-height:1.4em}
+.stamp{position:absolute;right:16px;top:-58px;font:800 26px Rubik,sans-serif;color:var(--red);border:4px solid var(--red);border-radius:10px;padding:2px 12px;transform:rotate(-14deg) scale(2.5);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+.stamp.on{opacity:.9;transform:rotate(-14deg) scale(1)}
+.bar{height:44px;margin:14px auto 0;max-width:280px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 14px,transparent 14px 16px)}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.quiz{position:fixed;inset:0;z-index:20;background:var(--sky);display:none;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 14px 24px}
+.quiz.on{display:block;animation:pop .5s both}
+.qwrap{width:min(460px,100%);margin:0 auto}
+.track{position:relative;height:56px;margin:4px 0 14px;background:#fff;border:3px solid var(--ink);border-radius:999px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--tix);border-radius:999px;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+.track .pl{position:absolute;top:50%;left:0;width:56px;transform:translate(0,-50%);transition:left .8s cubic-bezier(.3,1.4,.5,1)}
+.track .pl.wob{animation:wob .5s}
+@keyframes wob{25%{transform:translate(0,-50%) rotate(-20deg)}75%{transform:translate(0,-50%) rotate(20deg)}}
+.track .dest{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-weight:800;font-size:14px}
+.qcard{background:var(--tix);border:4px solid var(--ink);border-radius:20px;padding:18px;box-shadow:0 8px 0 var(--ink)}
+.qn{font-size:14px;font-weight:700;opacity:.7;margin:0 0 4px}
+.qq{font:800 24px/1.15 Rubik,sans-serif;margin:0 0 14px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{width:100%;text-align:left;background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink);padding:10px 16px}
+.opt.right{background:#7ee081}.opt.wrong{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:1.4em;font-weight:700;font-size:17px;margin:14px 0 10px}
+.next{display:none;width:100%;background:var(--ink);color:var(--tix);box-shadow:0 4px 0 #000}
+.next.on{display:block}
+.land{position:fixed;inset:0;z-index:30;background:var(--sky);display:none;overflow:hidden}
+.land.on{display:block}
+.land svg.scene{position:absolute;left:50%;bottom:6%;width:min(560px,96vw);transform:translateX(-50%)}
+.land .fly{position:absolute;width:90px;left:-120px;top:10%;animation:fly 2.6s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes fly{0%{left:-120px;top:10%;transform:rotate(10deg)}60%{left:30%;top:30%;transform:rotate(15deg)}100%{left:calc(50% - 120px);top:calc(100% - 6% - 150px);transform:rotate(0)}}
+.land .card{position:absolute;left:50%;top:max(20px,env(safe-area-inset-top));transform:translateX(-50%);width:min(420px,92vw);background:var(--tix);border:4px solid var(--ink);border-radius:20px;padding:18px 20px;text-align:center;box-shadow:0 8px 0 var(--ink);opacity:0;animation:pop .6s 2.7s cubic-bezier(.3,1.6,.5,1) forwards}
+.land h3{font:800 28px/1.1 Rubik,sans-serif;margin:0 0 8px;text-wrap:balance}
+.land p{margin:0 0 6px;font-weight:500}
+.lock{display:inline-block;margin-top:6px;background:var(--red);color:#fff;font-weight:800;padding:6px 14px;border-radius:999px;border:3px solid var(--ink)}
+</style>
+
+<div class="clouds" id="clouds"></div>
+<div class="conf" id="conf"></div>
+<section class="quiz" id="quiz" aria-label="In-flight trivia">
+  <div class="qwrap">
+    <div class="track"><div class="fill" id="fill"></div><span class="dest">🛏️ BED</span>
+      <svg class="pl" id="pl" viewBox="0 0 100 60" aria-hidden="true"><path d="M6 34 Q50 24 92 30 Q98 32 92 36 Q50 42 6 38 Z" fill="#fff" stroke="#1b1b2f" stroke-width="4"/><path d="M44 30 L60 8 L68 8 L60 30 Z M44 38 L58 56 L66 56 L60 38 Z M8 34 L4 20 L14 20 L20 32 Z" fill="#ff4d4d" stroke="#1b1b2f" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="qcard">
+      <p class="qn" id="qn"></p>
+      <h2 class="qq" id="qq"></h2>
+      <div class="opts" id="opts"></div>
+      <p class="fb" id="fb"></p>
+      <button class="next" id="next">Next question ✈️</button>
+    </div>
+  </div>
+</section>
+<section class="land" id="land" aria-label="Landing">
+  <svg class="fly" viewBox="0 0 100 60" aria-hidden="true"><path d="M6 34 Q50 24 92 30 Q98 32 92 36 Q50 42 6 38 Z" fill="#fff" stroke="#1b1b2f" stroke-width="3"/><path d="M44 30 L60 8 L68 8 L60 30 Z M44 38 L58 56 L66 56 L60 38 Z M8 34 L4 20 L14 20 L20 32 Z" fill="#ff4d4d" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="32" r="3" fill="#3aa0ff"/><circle cx="70" cy="32" r="3" fill="#3aa0ff"/></svg>
+  <svg class="scene" viewBox="0 0 320 150" aria-hidden="true">
+    <ellipse cx="160" cy="142" rx="150" ry="7" fill="#000" opacity=".15"/>
+    <rect x="18" y="40" width="18" height="102" rx="5" fill="#8a5a3c" stroke="#1b1b2f" stroke-width="3"/>
+    <rect x="284" y="78" width="18" height="64" rx="5" fill="#8a5a3c" stroke="#1b1b2f" stroke-width="3"/>
+    <rect x="34" y="92" width="252" height="34" rx="6" fill="#fff8dc" stroke="#1b1b2f" stroke-width="3"/>
+    <ellipse cx="74" cy="86" rx="32" ry="13" fill="#fff" stroke="#1b1b2f" stroke-width="3"/>
+    <path d="M110 94 Q200 74 286 94 L286 126 L110 126 Z" fill="#ff4d4d" stroke="#1b1b2f" stroke-width="3"/>
+    <text x="198" y="117" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="15" fill="#1b1b2f">BRICKSTON'S BED</text>
+  </svg>
+  <div class="card">
+    <h3>You landed in Brickston's bed 🛬</h3>
+    <p id="lscore"></p>
+    <p>No return flights. No refunds. No escape.</p>
+    <span class="lock">🔒 You're stuck here now</span>
+    <div style="margin-top:14px"><button class="go" id="again">Retake the quiz</button></div>
+  </div>
+</section>
+
+
+<main class="tix">
+  <div class="top">✈ BED AIRLINES <span>Boarding pass</span></div>
+  <div class="body">
+    <div class="route">
+      <div><div class="code">CCH</div><div class="city">The Couch</div></div>
+      <svg class="pic" viewBox="0 0 100 60" aria-hidden="true">
+        <path d="M6 34 Q50 24 92 30 Q98 32 92 36 Q50 42 6 38 Z" fill="#fff" stroke="#1b1b2f" stroke-width="3"/>
+        <path d="M44 30 L60 8 L68 8 L60 30 Z M44 38 L58 56 L66 56 L60 38 Z" fill="#ff4d4d" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M8 34 L4 20 L14 20 L20 32 Z" fill="#ff4d4d" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="78" cy="32" r="3" fill="#3aa0ff"/><circle cx="70" cy="32" r="3" fill="#3aa0ff"/>
+        <text x="80" y="18" font-size="12" font-weight="800" fill="#1b1b2f">z</text><text x="88" y="10" font-size="9" font-weight="800" fill="#1b1b2f">z</text>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.6s" repeatCount="indefinite"/>
+      </svg>
+      <div><div class="code">BED</div><div class="city">My Bed</div></div>
+    </div>
+
+    <div class="grid">
+      <div><small>Passenger</small><strong>My favorite person</strong></div>
+      <div><small>Flight</small><strong>ZZZ‑420</strong></div>
+      <div><small>Seat</small><strong>The good side</strong></div>
+      <div><small>Class</small><strong>First Class Blanket</strong></div>
+      <div><small>Boarding</small><strong>Right now</strong></div>
+      <div><small>Gate closes</small><strong id="timer">10:00</strong></div>
+      <div class="wide"><small>In‑flight snack</small><strong>Cottage cheese (unlimited refills)</strong></div>
+      <div class="wide"><small>Baggage policy</small><strong>No responsibilities allowed on board</strong></div>
+    </div>
+  </div>
+
+  <div class="tear"></div>
+  <div class="stub">
+    <div class="stamp" id="stamp">BOARDED</div>
+    <h2>Ready for takeoff?</h2>
+    <div class="btns" id="btns">
+      <button class="go" id="go">Board now 🛫</button>
+      <button class="no" id="no">Not tonight</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <div class="bar" aria-hidden="true"></div>
+  </div>
+</main>
+
+<script>
+{
+  const cl=document.getElementById('clouds');
+  cl.innerHTML=Array.from({length:7},(_,i)=>{const w=60+Math.random()*120;return `<b style="width:${w}px;height:${w*.38}px;top:${5+i*13}%;animation-duration:${18+Math.random()*22}s;animation-delay:-${Math.random()*30}s"></b>`}).join('');
+
+  let t=600;const tm=document.getElementById('timer');
+  const iv=setInterval(()=>{t=Math.max(0,t-1);tm.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`;if(!t){clearInterval(iv);tm.textContent='LATE 😤'}},1000);
+
+  const msg=document.getElementById('msg'),no=document.getElementById('no'),go=document.getElementById('go');
+  const lines=['Are you sure? 🤨','Ma\'am this is a nonstop flight','Okay fine. Rain check issued ✈️🌧️'];
+  let dodges=0;
+  no.addEventListener('click',()=>{
+    if(dodges<2){
+      no.style.transform=`translate(${(Math.random()*120-60)|0}px,${(Math.random()*30-15)|0}px) rotate(${(Math.random()*30-15)|0}deg)`;
+      msg.textContent=lines[dodges++];
+    }else{
+      msg.textContent=lines[2];
+      no.style.transform='';
+      no.disabled=true;no.style.opacity=.5;
+    }
+  });
+  go.addEventListener('click',()=>{
+    clearInterval(iv);
+    document.getElementById('btns').style.display='none';
+    document.getElementById('stamp').classList.add('on');
+    msg.textContent='Welcome aboard! In-flight trivia starting in 3… 2… 1…';
+    setTimeout(startQuiz,2200);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const c=document.getElementById('conf'),cols=['#ff4d4d','#ffd43b','#fff','#1b1b2f','#7ee081'];
+    for(let i=0;i<70;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];p.style.animationDelay=(Math.random()*.8).toFixed(2)+'s';c.appendChild(p);setTimeout(()=>p.remove(),4000)}
+  });
+
+  /* ---------- in-flight trivia ---------- */
+  const Q=[
+    {q:'Where is Brickston from?',o:['Philly','Pittsburgh','Jersey','Delaware'],a:0,y:'Correct. Wawa runs through his veins. 🦅',n:'Wrong!! He\'s from Philly. Go Birds. 🦅'},
+    {q:'What is Brickston\'s dream job?',o:['Professional napper','F1 race strategist','Mall Santa Claus','Goat farm owner'],a:1,y:'Yes! Box box, he\'s calling the pit stops. 🏎️',n:'Nope. F1 race strategist. Napping is just a hobby.'},
+    {q:'What does Brickston point his camera at?',o:['His own face','The night sky','Random pigeons','His own food'],a:1,y:'Yep, astrophotography king. 🌌',n:'Wrong. The stars. He\'s deep like that. 🌌'},
+    {q:'Which side hustle has Brickston actually done?',o:['DJing and producing','Mime performances','Competitive yo‑yo','Balloon animals'],a:0,y:'Correct, DJ Brickston in the house. 🎧',n:'No, DJing. The mime career never took off.'},
+    {q:'What would Brickston most likely cook for you?',o:['Cereal with water','Microwaved ice','Salmon or pasta','A single grape'],a:2,y:'Correct, chef mode activated. 🍝',n:'Disrespectful. Salmon or pasta, obviously.'},
+    {q:'What does Brickston do at Syracuse?',o:['Data science nerd','Professional mascot','Hall monitor guy','Studies the snow'],a:0,y:'Yes. He will make a chart about this. 📊',n:'Wrong. Data science. He\'s judging your answer with a spreadsheet.'},
+    {q:'What is the best snack to bring to Brickston\'s bed?',o:['Raw onions','Sardines','Cottage cheese','Expired milk'],a:2,y:'Obviously. You know the rules. 🧀',n:'How did you get this wrong?? It\'s cottage cheese. It\'s always cottage cheese.'}
+  ];
+  const quiz=document.getElementById('quiz'),land=document.getElementById('land'),qn=document.getElementById('qn'),qq=document.getElementById('qq'),opts=document.getElementById('opts'),fb=document.getElementById('fb'),next=document.getElementById('next'),fill=document.getElementById('fill'),pl=document.getElementById('pl');
+  let qi=0,score=0;
+  const move=()=>{const p=qi/Q.length;fill.style.width=`calc(${p*100}% )`;pl.style.left=`calc(${p} * (100% - 110px))`};
+  function show(){
+    const c=Q[qi];qn.textContent=`Question ${qi+1} of ${Q.length}`;qq.textContent=c.q;fb.textContent='';next.classList.remove('on');
+    opts.innerHTML='';
+    c.o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.addEventListener('click',()=>pick(i));opts.appendChild(b)});
+    move();
+  }
+  function pick(i){
+    const c=Q[qi],bs=[...opts.children];bs.forEach(b=>b.disabled=true);
+    bs[c.a].classList.add('right');
+    if(i===c.a){score++;fb.textContent=c.y}else{bs[i].classList.add('wrong');fb.textContent=c.n;pl.classList.remove('wob');void pl.offsetWidth;pl.classList.add('wob')}
+    next.textContent=qi===Q.length-1?'Begin landing 🛬':'Next question ✈️';
+    next.classList.add('on');
+  }
+  next.addEventListener('click',()=>{qi++;if(qi<Q.length){show()}else{fill.style.width='100%';pl.style.left='calc(100% - 110px)';setTimeout(landNow,900)}});
+  function landNow(){
+    quiz.classList.remove('on');
+    const r=score===Q.length?'Perfect score. You clearly know him too well.':score>=5?'Pretty good. You pass.':score>=3?'Mid. He\'s a little offended.':'Terrible. You need to spend more time with him.';
+    document.getElementById('lscore').textContent=`Trivia score: ${score}/${Q.length}. ${r}`;
+    land.classList.remove('on');void land.offsetWidth;land.classList.add('on');
+  }
+  function startQuiz(){qi=0;score=0;land.classList.remove('on');quiz.classList.add('on');quiz.scrollTop=0;show()}
+  document.getElementById('again').addEventListener('click',startQuiz);
+}
+</script>
+</body>
+</html>
